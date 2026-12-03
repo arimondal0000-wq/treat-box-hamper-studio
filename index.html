@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Treat Box Hamper Studio</title>
+  <title>The Treat Box Hamper Studio — Custom Hamper Builder</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,148 +13,304 @@
       margin: 0;
       padding: 16px;
       background: #faf6f2;
-      color: #222;
+      color: #2c1e16;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
     header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 24px;
+      margin-bottom: 18px;
     }
     header h1 {
       margin: 0 0 6px;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       color: #5c3a21;
     }
     header p {
       margin: 0;
+      font-size: 0.92rem;
       color: #6b5b4e;
-      font-size: 0.95rem;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-    .card {
+    .wa-bar {
       background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      border: 1px solid #efe6dc;
+      border: 1px solid #e6d8c8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
-    .card-body {
-      padding: 16px;
+    .wa-status {
       display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: #f5e6d3;
-      color: #7c4d25;
-      font-size: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 4px 10px;
+      margin-bottom: 8px;
+      color: #3b2818;
+    }
+    .wa-badge {
+      background: #e6f9ed;
+      color: #15803d;
+      padding: 3px 9px;
       border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .wa-row {
+      display: flex;
+      gap: 8px;
+    }
+    .wa-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #d4c2ae;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .wa-row button {
+      background: #8b5a2b;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #efe6dc;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+    .box h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: #5c3a21;
+    }
+    .budget-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #8b5a2b;
       margin-bottom: 8px;
     }
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
+    input[type="range"] {
+      width: 100%;
+      accent-color: #8b5a2b;
+      cursor: pointer;
+    }
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #7a6b61;
+      margin-top: 4px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .item-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1.5px solid #e5d8c9;
+      border-radius: 10px;
+      background: #fffdfa;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .item-card input {
+      accent-color: #8b5a2b;
+      width: 17px;
+      height: 17px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d4c2ae;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
       color: #2c1e16;
     }
-    .card p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: #5a504a;
-      line-height: 1.45;
-      flex: 1;
-    }
-    .price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #5c3a21;
-      margin-bottom: 12px;
-    }
-    .btn {
-      display: block;
-      text-align: center;
+    .order-btn {
+      width: 100%;
       background: #25d366;
       color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      transition: background 0.2s;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
     }
-    .btn:hover {
+    .order-btn:hover {
       background: #1ebe5d;
     }
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      padding-bottom: 16px;
-      font-size: 0.85rem;
-      color: #7a6b61;
+    .saved-note {
+      font-size: 0.8rem;
+      color: #15803d;
+      margin-top: 6px;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>The Treat Box Hamper Studio</h1>
-    <p>প্রতিটি উৎসব ও প্রিয়জনের জন্য হাতে সাজানো বিশেষ গিফট হ্যাম্পার — সরাসরি WhatsApp-এ অর্ডার করুন</p>
-  </header>
+  <div class="container">
+    <header>
+      <h1>The Treat Box Hamper Studio</h1>
+      <p>নিজের পছন্দমতো বাজেট, আইটেম ও বার্তা বেছে হ্যাম্পার তৈরি করুন</p>
+    </header>
 
-  <main class="grid">
-    <article class="card">
-      <div class="card-body">
-        <span class="badge">Bestseller</span>
-        <h2>Festive Snack &amp; Chocolate Tray</h2>
-        <p>প্রিমিয়াম স্ন্যাকস, চকোলেট ও উৎসবের বিশেষ সাজে সাজানো আকর্ষণীয় গিফট ট্রে।</p>
-        <div class="price">₹599</div>
-        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Festive%20Snack%20%26%20Chocolate%20Tray%20(%E2%82%B9599)." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <div class="wa-bar">
+      <div class="wa-status">
+        <span>Store WhatsApp Setup (দোকানের নম্বর):</span>
+        <span class="wa-badge" id="waBadge">Active: +91 75510 20454</span>
       </div>
-    </article>
-
-    <article class="card">
-      <div class="card-body">
-        <span class="badge">Grand Gift</span>
-        <h2>Grand Wicker Snack Basket</h2>
-        <p>বড় বেতের ঝুড়িতে বাছাই করা স্ন্যাকস, কুকিজ ও চকোলেটের রাজকীয় সংগ্রহ।</p>
-        <div class="price">₹1199</div>
-        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Grand%20Wicker%20Snack%20Basket%20(%E2%82%B91199)." target="_blank" rel="noopener">Order on WhatsApp</a>
+      <div class="wa-row">
+        <input id="waInput" type="tel" maxlength="12" placeholder="10-digit WhatsApp No." />
+        <button type="button" onclick="saveWaNumber()">Save / সেভ করুন</button>
       </div>
-    </article>
+      <div class="saved-note" id="waNote"></div>
+    </div>
 
-    <article class="card">
-      <div class="card-body">
-        <span class="badge">Gift Favorite</span>
-        <h2>Golden Bow Treat Box</h2>
-        <p>সোনালি সাটিন বো ও যত্নে সাজানো সুস্বাদু ট্রিট বক্স—জন্মদিন বা যেকোনো উপহারের জন্য সেরা।</p>
-        <div class="price">₹799</div>
-        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Golden%20Bow%20Treat%20Box%20(%E2%82%B9799)." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <section class="box">
+      <h2>১. বাজেট নির্বাচন করুন / Budget:</h2>
+      <div class="budget-val" id="budgetDisplay">₹1,500</div>
+      <input id="budgetRange" type="range" min="300" max="5000" step="50" value="1500" oninput="updateBudget()" />
+      <div class="scale">
+        <span>₹300 (Min)</span>
+        <span>₹1,500</span>
+        <span>₹5,000+ (Grand / Bulk)</span>
       </div>
-    </article>
+      <label class="check-row">
+        <input id="luxuryCheck" type="checkbox" onchange="updateBudget()" />
+        <span>₹5,000+ Luxury / Wedding / Bulk Order (৫,০০০ টাকার বেশি বাজেট)</span>
+      </label>
+    </section>
 
-    <article class="card">
-      <div class="card-body">
-        <span class="badge">Festive Special</span>
-        <h2>Golden Net Snack Hamper</h2>
-        <p>সোনালি নেট র‍্যাপিংয়ে মোড়ানো দারুণ স্ন্যাকস ও চকোলেট হ্যাম্পার।</p>
-        <div class="price">₹999</div>
-        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Golden%20Net%20Snack%20Hamper%20(%E2%82%B9999)." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <section class="box">
+      <h2>২. ভেতরের আইটেম বেছে নিন / Choose Items Inside:</h2>
+      <div class="items-grid" id="itemsContainer">
+        <label class="item-card"><input type="checkbox" value="Chips & Kurkure" /> <span>Chips &amp; Kurkure</span></label>
+        <label class="item-card"><input type="checkbox" value="Chocolates" checked /> <span>Chocolates</span></label>
+        <label class="item-card"><input type="checkbox" value="Dry Fruits" checked /> <span>Dry Fruits</span></label>
+        <label class="item-card"><input type="checkbox" value="Cookies & Biscuits" /> <span>Cookies &amp; Biscuits</span></label>
+        <label class="item-card"><input type="checkbox" value="Coffee & Cake" /> <span>Coffee &amp; Cake</span></label>
+        <label class="item-card"><input type="checkbox" value="Juices / Drinks" /> <span>Juices / Drinks</span></label>
       </div>
-    </article>
-  </main>
+    </section>
 
-  <footer>
-    <p>Custom Hamper &amp; Bulk Order: WhatsApp +91 75510 20454</p>
-  </footer>
+    <section class="box">
+      <h2>৩. উপলক্ষ ও কার্ড নোট / Occasion &amp; Card Note:</h2>
+      <input id="occasionInput" class="field-input" type="text" placeholder="e.g., Birthday, Anniversary, Party, Gift Note" />
+    </section>
+
+    <section class="box">
+      <h2>৪. ডেলিভারি অপশন / Delivery Mode:</h2>
+      <select id="deliverySelect" class="field-select">
+        <option value="Home Delivery / Courier">Home Delivery / Courier</option>
+        <option value="Local Pickup / Store Collection">Local Pickup / Store Collection</option>
+        <option value="Direct Gift Delivery">Direct Gift Delivery</option>
+      </select>
+    </section>
+
+    <button class="order-btn" type="button" onclick="sendWhatsAppOrder()">Order Custom Hamper on WhatsApp</button>
+  </div>
+
+  <script>
+    const DEFAULT_WA = "917551020454";
+    const STORAGE_KEY = "treat_box_wa_number";
+
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 10) return "91" + digits;
+      if (digits.length === 12 && digits.startsWith("91")) return digits;
+      return DEFAULT_WA;
+    }
+
+    function getActiveWa() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return normalizePhone(saved || DEFAULT_WA);
+    }
+
+    function renderWaUi() {
+      const active = getActiveWa();
+      const tenDigit = active.slice(-10);
+      document.getElementById("waInput").value = tenDigit;
+      document.getElementById("waBadge").textContent = "Active: +91 " + tenDigit.slice(0, 5) + " " + tenDigit.slice(5);
+    }
+
+    function saveWaNumber() {
+      const inputVal = document.getElementById("waInput").value;
+      const digits = (inputVal || "").replace(/\D/g, "");
+      if (digits.length !== 10 && !(digits.length === 12 && digits.startsWith("91"))) {
+        document.getElementById("waNote").style.color = "#b91c1c";
+        document.getElementById("waNote").textContent = "সঠিক ১০ সংখ্যার WhatsApp নম্বর দিন।";
+        return;
+      }
+      const normalized = normalizePhone(digits);
+      localStorage.setItem(STORAGE_KEY, normalized);
+      renderWaUi();
+      document.getElementById("waNote").style.color = "#15803d";
+      document.getElementById("waNote").textContent = "নম্বর সেভ হয়েছে: +" + normalized;
+    }
+
+    function updateBudget() {
+      const isLuxury = document.getElementById("luxuryCheck").checked;
+      const range = document.getElementById("budgetRange");
+      const display = document.getElementById("budgetDisplay");
+      if (isLuxury) {
+        display.textContent = "₹5,000+ (Luxury / Wedding / Bulk)";
+      } else {
+        display.textContent = "₹" + Number(range.value).toLocaleString("en-IN");
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      const wa = getActiveWa();
+      const isLuxury = document.getElementById("luxuryCheck").checked;
+      const budgetText = isLuxury
+        ? "₹5,000+ (Luxury / Wedding / Bulk)"
+        : "₹" + Number(document.getElementById("budgetRange").value).toLocaleString("en-IN");
+
+      const checkedItems = Array.from(document.querySelectorAll("#itemsContainer input[type='checkbox']:checked"))
+        .map(el => el.value);
+      const itemsText = checkedItems.length ? checkedItems.join(", ") : "Standard Assortment";
+
+      const occasion = document.getElementById("occasionInput").value.trim() || "Not specified";
+      const delivery = document.getElementById("deliverySelect").value;
+
+      const message =
+        "Hello The Treat Box Hamper Studio!\n" +
+        "Custom Hamper Order Details:\n" +
+        "• Budget: " + budgetText + "\n" +
+        "• Items: " + itemsText + "\n" +
+        "• Occasion / Card Note: " + occasion + "\n" +
+        "• Delivery Mode: " + delivery;
+
+      const url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener");
+    }
+
+    renderWaUi();
+    updateBudget();
+  </script>
 </body>
 </html>
