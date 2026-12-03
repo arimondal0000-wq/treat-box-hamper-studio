@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Treat Box Hamper Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #faf6f2;
+      color: #222;
+    }
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      color: #2b1810;
+    }
+    header p {
+      margin: 0;
+      color: #555;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #eee;
+    }
+    .card h3 {
+      margin: 12px 0 4px;
+      font-size: 1.15rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #8b3a1e;
+      margin: 0 0 12px;
+    }
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #1f8a4c;
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #166838;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Treat Box Hamper Studio</h1>
+    <p>কাস্টম স্ন্যাকস, চকলেট ও গিফট হ্যাম্পার — সরাসরি WhatsApp-এ অর্ডার করুন</p>
+  </header>
+
+  <main class="grid" id="catalog"></main>
+
+  <script>
+    const WHATSAPP_NUMBER = Object.freeze("917551020454");
+
+    const ITEMS = [
+      {
+        name: "Festive Snack & Chocolate Tray",
+        price: 599,
+        image: "https://ibb.co/0yrSzWYk"
+      },
+      {
+        name: "Grand Wicker Snack Basket",
+        price: 1199,
+        image: "https://ibb.co/vCsYGbhw"
+      },
+      {
+        name: "Golden Bow Treat Box",
+        price: 799,
+        image: "https://ibb.co/VYrjWYLS"
+      },
+      {
+        name: "Golden Net Snack Hamper",
+        price: 999,
+        image: "https://ibb.co/355JsMG0"
+      }
+    ];
+
+    const fallbackImg =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+          <rect width="600" height="400" fill="#f2e9df"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7a3e26" font-family="sans-serif" font-size="22" font-weight="bold">The Treat Box Hamper Studio</text>
+        </svg>`
+      );
+
+    function sendOrder(name, price) {
+      const text = `নমস্কার The Treat Box Hamper Studio! আমি "${name}" (দাম: ₹${price}) অর্ডার করতে চাই।`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    const catalog = document.getElementById("catalog");
+    ITEMS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = item.image.startsWith("http") ? item.image : fallbackImg;
+      img.alt = item.name;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackImg;
+      };
+
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = `দাম: ₹${item.price}`;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "WhatsApp-এ অর্ডার করুন";
+      btn.addEventListener("click", () => sendOrder(item.name, item.price));
+
+      card.append(img, title, price, btn);
+      catalog.appendChild(card);
+    });
+  </script>
+</body>
+</html>
