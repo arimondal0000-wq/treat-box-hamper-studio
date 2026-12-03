@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Treat Box Hamper Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #faf6f2;
+      color: #222;
+    }
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      color: #5c3a21;
+    }
+    header p {
+      margin: 0;
+      color: #6b5b4e;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #efe6dc;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f5e6d3;
+      color: #7c4d25;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: #2c1e16;
+    }
+    .card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #5a504a;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #5c3a21;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #1ebe5d;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-bottom: 16px;
+      font-size: 0.85rem;
+      color: #7a6b61;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Treat Box Hamper Studio</h1>
+    <p>প্রতিটি উৎসব ও প্রিয়জনের জন্য হাতে সাজানো বিশেষ গিফট হ্যাম্পার — সরাসরি WhatsApp-এ অর্ডার করুন</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="card-body">
+        <span class="badge">Bestseller</span>
+        <h2>Festive Snack &amp; Chocolate Tray</h2>
+        <p>প্রিমিয়াম স্ন্যাকস, চকোলেট ও উৎসবের বিশেষ সাজে সাজানো আকর্ষণীয় গিফট ট্রে।</p>
+        <div class="price">₹599</div>
+        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Festive%20Snack%20%26%20Chocolate%20Tray%20(%E2%82%B9599)." target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <span class="badge">Grand Gift</span>
+        <h2>Grand Wicker Snack Basket</h2>
+        <p>বড় বেতের ঝুড়িতে বাছাই করা স্ন্যাকস, কুকিজ ও চকোলেটের রাজকীয় সংগ্রহ।</p>
+        <div class="price">₹1199</div>
+        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Grand%20Wicker%20Snack%20Basket%20(%E2%82%B91199)." target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <span class="badge">Gift Favorite</span>
+        <h2>Golden Bow Treat Box</h2>
+        <p>সোনালি সাটিন বো ও যত্নে সাজানো সুস্বাদু ট্রিট বক্স—জন্মদিন বা যেকোনো উপহারের জন্য সেরা।</p>
+        <div class="price">₹799</div>
+        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Golden%20Bow%20Treat%20Box%20(%E2%82%B9799)." target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <span class="badge">Festive Special</span>
+        <h2>Golden Net Snack Hamper</h2>
+        <p>সোনালি নেট র‍্যাপিংয়ে মোড়ানো দারুণ স্ন্যাকস ও চকোলেট হ্যাম্পার।</p>
+        <div class="price">₹999</div>
+        <a class="btn" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20order%20Golden%20Net%20Snack%20Hamper%20(%E2%82%B9999)." target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Custom Hamper &amp; Bulk Order: WhatsApp +91 75510 20454</p>
+  </footer>
+</body>
+</html>
